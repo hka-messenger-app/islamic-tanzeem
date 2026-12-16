@@ -88,7 +88,7 @@ const tabs=(a,on,fn)=>`<div class="tabs">${a.map(x=>`<button class="tab ${x[0]==
 const post=p=>`<div class="card"><div class="row"><div class="av">${esc([...p.n][0])}</div><div><b>${esc(p.n)}</b><div class="mut">ET Community</div></div></div><p>${esc(p.t)}</p>${p.im?'<div class="pi"></div>':''}<div class="acts"><button class="${liked.includes(p.id)?'lk':''}" onclick="lk(${p.id})">❤ ${bn(p.l+(liked.includes(p.id)?1:0))}</button><button onclick="toast('কমেন্ট শীঘ্রই আসছে')">💬 ${bn(p.c)}</button><button onclick="sh(${p.id})">↗ ${bn(p.s)}</button></div></div>`;
 const S={
 splash:()=>`<div class="splash"><div style="width:min(74%,300px);aspect-ratio:1;background:var(--i-logo) center/contain no-repeat;filter:drop-shadow(0 0 30px #e8c65c88)"></div></div>`,
-home:()=>`<div class="bar"><span class="logo">ET</span><h1 class="l">ISLAMIC TANZEEM (ET)</h1><button class="ib" onclick="go('notifications')">🔔</button></div><div class="pad"><div class="hbn"></div><div class="row" style="margin-bottom:12px"><div class="av" style="width:50px;height:50px">HK</div><div><small>আসসালামু আলাইকুম,</small><b style="display:block;font-size:18px">${esc(me())} 👑</b></div></div>
+home:()=>`<div class="bar"><span class="logo">ET</span><h1 class="l">ISLAMIC TANZEEM (ET)</h1><button class="ib" onclick="go('notifications')">🔔</button></div><div class="pad"><div class="hbn"></div><div class="row" style="margin-bottom:12px"><div class="av" style="width:50px;height:50px">${esc([...me()][0]||'?')}</div><div><small>আসসালামু আলাইকুম,</small><b style="display:block;font-size:18px">${esc(me())} 👑</b></div></div>
 <div class="card ayah"><div class="ar">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div><p>নিশ্চয় কষ্টের সাথে রয়েছে সহজতা।</p><small>— সূরা আল-ইনশিরাহ (৯৪:৬)</small></div>
 <div class="grid">${[['📖','কুরআন','quran'],['📚','হাদিস','hadith'],['🎓','শিক্ষা','learn'],['👥','কমিউনিটি','community'],['❔','প্রশ্নোত্তর','qa'],['🤲','আমল','amal'],['📔','ডায়েরি','diary'],['📖','মুখস্থ কুরআন প্র্যাকটিস','practice'],['⚙️','সেটিংস','settings']].map(t=>`<button class="tile" onclick="go('${t[2]}')"><i>${t[0]}</i>${t[1]}</button>`).join('')}</div>
 <div class="card"><b>আজকের হাদিস</b><p>“তোমাদের মধ্যে সেই সর্বোত্তম, যে তার পরিবারের কাছে উত্তম।”</p><small>জামে তিরমিজি</small></div></div>`,
@@ -138,7 +138,7 @@ function stop(){Object.values(un).forEach(f=>f&&f());for(const k in cloud)cloud[
 function listen(){stop();const d=FB.d,id=U.uid,mp=s=>s.docs.map(x=>({id:x.id,...x.data()})),er=()=>toast('ডেটা লোড হয়নি');
 un.p=d.collection('posts').where('status','==','approved').limit(100).onSnapshot(s=>{cloud.posts=expire(mp(s)).sort((x,y)=>(y.ts||0)-(x.ts||0));refresh('community')},er);
 un.u=d.collection('users').limit(200).onSnapshot(s=>{cloud.users=mp(s).filter(x=>x.id!==id);refresh('messages')},er);
-un.c=d.collection('chats').where('members','array-contains',id).onSnapshot(s=>{cloud.chats=mp(s).filter(c=>c.last).sort((a,b)=>(b.lt||0)-(a.lt||0));refresh('messages')},er);
+un.c=d.collection('chats').where('members','array-contains',id).onSnapshot(s=>{cloud.chats=mp(s).filter(c=>c.last).sort((a,b)=>(b.lt||0)-(a.lt||0));refresh('messages');refresh('notifications')},er);
 un.q=d.collection('questions').orderBy('ts','desc').limit(50).onSnapshot(s=>{cloud.qs=mp(s);refresh('qa')},er)}
 if(FB){FB.a.onAuthStateChanged(async u=>{AR=true;U=u;if(u){ADM=false;try{ADM=(await FB.d.doc('admins/'+u.uid).get()).exists}catch(e){}
 P('name',u.displayName||(u.email||'সদস্য').split('@')[0]);
@@ -221,7 +221,7 @@ let BAN=false,MOD=false;cloud.ann=[];
 if(FB){const _l=listen;listen=function(){_l();const d=FB.d;
 un.me=d.doc('users/'+U.uid).onSnapshot(s=>{BAN=!!(s.exists&&s.data().banned);refresh('home')},()=>{});
 un.s=d.doc('settings/app').onSnapshot(s=>{MOD=!!(s.exists&&s.data().moderation)},()=>{});
-un.a=d.collection('announcements').onSnapshot(s=>{cloud.ann=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0));refresh('home')},()=>{})};
+un.a=d.collection('announcements').onSnapshot(s=>{cloud.ann=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0));refresh('home');refresh('notifications')},()=>{})};
 const oh=S.home;S.home=()=>{let h=oh();if(!U)return h;let x='';
 if(BAN)x+='<div class="card" style="border:2px solid #c0392b"><b>🚫 অ্যাকাউন্ট সীমাবদ্ধ</b><p>আপনি এখন পোস্ট, চ্যাট, প্রশ্ন বা লাইক করতে পারবেন না। প্রয়োজনে অ্যাডমিনের সাথে যোগাযোগ করুন।</p></div>';
 if(cloud.ann[0])x+=`<div class="card" style="border:2px solid var(--gold)"><b>📢 ${esc(cloud.ann[0].title)}</b><p>${esc(cloud.ann[0].text||'')}</p></div>`;
@@ -259,6 +259,13 @@ function pSend(){const el=$('#pi'),v=el.value.trim();if(!v)return;el.value='';ro
 S.practice=()=>{if(!FB||!U)return bar('মুখস্থ কুরআন প্র্যাকটিস')+'<div class="pad"><div class="card">এটি ব্যবহার করতে ইন্টারনেট চালু করে লগইন করুন।</div></div>';
 setTimeout(()=>{pStart();pTop();pPaint()},0);return bar('মুখস্থ কুরআন প্র্যাকটিস')+`<div class="pad"><div class="card ayah" id="pa"></div><div class="card" id="pw"></div><div id="pc"></div><div class="card" id="px"></div><div class="card"><input class="in" id="pi" maxlength="500" placeholder="আপনার কমেন্ট লিখুন..."><button class="btn full" onclick="pSend()">পোস্ট করুন</button></div><div id="pm"></div></div>`};
 const prn=render;render=function(){if(cur!=='practice')pStop();prn()};
+const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);return !t?'':m<1?'এইমাত্র':m<60?bn(m)+' মিনিট আগে':m<1440?bn(Math.floor(m/60))+' ঘণ্টা আগে':bn(Math.floor(m/1440))+' দিন আগে'};
+const ono=S.notifications;S.notifications=()=>{if(!U)return ono().replace(/<div class="card">[\s\S]*$/,'<div class="card">নোটিফিকেশন দেখতে লগইন করুন।</div></div>');
+const L=[];(cloud.ann||[]).forEach(a=>L.push(['📢',a.t||a.title||a.text||'নতুন ঘোষণা',a.ts,'home']));
+cloud.chats.forEach(c=>{const o=c.members.find(x=>x!==U.uid);L.push(['✉️',nameOf(o,c)+': '+c.last,c.lt,'messages'])});
+cloud.posts.forEach(p=>{if(p.uid!==U.uid)return L.push(['🕌','কমিউনিটিতে নতুন পোস্ট: '+(p.t||'ছবি').slice(0,40),p.ts,'community']);
+const n=new Set([...(p.likedBy||[]),...Object.keys(p.rx||{})].filter(x=>x!==U.uid)).size;if(n)L.push(['⭐','আপনার পোস্টে '+bn(n)+' জন রিয়াক্ট দিয়েছেন',p.ts,'community'])});
+return ono().replace(/<div class="card">[\s\S]*$/,()=>'<div class="card">'+(L.sort((a,b)=>(b[2]||0)-(a[2]||0)).slice(0,30).map(x=>`<div class="li" onclick="go('${x[3]}')"><span style="font-size:24px">${x[0]}</span><div><b>${esc(x[1])}</b><p>${ago(x[2])}</p></div></div>`).join('')||'<p class="mut">এখনো কোনো নোটিফিকেশন নেই।</p>')+'</div></div>')};
 ['addPost','sc','aq','clk'].forEach(n=>{const f=window[n];window[n]=function(...a){if(BAN)return toast('আপনার অ্যাকাউন্ট সীমাবদ্ধ');return f.apply(this,a)}})}
 function rep(id){if(!FB||!U)return;const r=prompt('রিপোর্টের কারণ লিখুন');if(r&&r.trim())FB.d.collection('reports').add({by:U.uid,postId:id,text:r.trim(),ts:Date.now()}).then(()=>toast('রিপোর্ট পাঠানো হয়েছে')).catch(()=>toast('পাঠানো যায়নি'))}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
