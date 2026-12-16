@@ -267,16 +267,29 @@ cloud.chats.forEach(c=>{const o=c.members.find(x=>x!==U.uid);L.push(['✉️',na
 cloud.posts.forEach(p=>{if(p.uid!==U.uid)return L.push(['🕌','কমিউনিটিতে নতুন পোস্ট: '+(p.t||'ছবি').slice(0,40),p.ts,'community']);
 const n=new Set([...(p.likedBy||[]),...Object.keys(p.rx||{})].filter(x=>x!==U.uid)).size;if(n)L.push(['⭐','আপনার পোস্টে '+bn(n)+' জন রিয়াক্ট দিয়েছেন',p.ts,'community'])});
 return ono().replace(/<div class="card">[\s\S]*$/,()=>'<div class="card">'+(L.sort((a,b)=>(b[2]||0)-(a[2]||0)).slice(0,30).map(x=>`<div class="li" onclick="go('${x[3]}')"><span style="font-size:24px">${x[0]}</span><div><b>${esc(x[1])}</b><p>${ago(x[2])}</p></div></div>`).join('')||'<p class="mut">এখনো কোনো নোটিফিকেশন নেই।</p>')+'</div></div>')};
-const nStart=Date.now(),nSeen=new Set();let AC=null;
+const nStart=Date.now(),nSeen=new Set();let AC=null,hnT=0;
+const SP={chime:['🔔 ঘণ্টা',[784,988,1175,1568],'sine'],ding:['🛎️ ডিং ডং',[880,659],'sine'],xylo:['🎹 জাইলোফোন',[523,659,784,1047],'triangle'],pop:['🫧 পপ',[900,1200],'sine'],retro:['🎮 রেট্রো',[523,659,784,1047],'square'],off:['🔇 নীরব',[],'sine']};
 addEventListener('pointerdown',()=>{try{AC=AC||new AudioContext();AC.resume()}catch(e){}});
-function beep(){try{const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.frequency.value=880;g.gain.value=.2;o.start();o.stop(AC.currentTime+.25)}catch(e){}navigator.vibrate&&navigator.vibrate(200)}
-function nAlert(text,page){beep();document.getElementById('nbar')?.remove();const d=document.createElement('div');d.id='nbar';d.textContent='🔔 '+text;
-d.style.cssText='position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:1000;background:#f8f4e3;color:#123;border:2px solid #e8c75a;border-radius:14px;padding:14px;font-weight:bold;box-shadow:0 4px 14px rgba(0,0,0,.4)';
-d.onclick=()=>{d.remove();go(page)};document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}
-setInterval(()=>{if(!U)return;const hit=(k,ts,text,page,quiet)=>{if(nSeen.has(k))return;nSeen.add(k);if(!quiet&&ts>nStart)nAlert(text.slice(0,80),page)};
-cloud.chats.forEach(c=>{const o=c.members.find(x=>x!==U.uid);hit('c'+c.id+c.lt,c.lt,nameOf(o,c)+': '+c.last,'messages',cur==='cchat'&&CC&&CC.id===c.id)});
-cloud.posts.forEach(p=>hit('p'+p.id,p.ts,'নতুন পোস্ট: '+(p.t||'ছবি'),'community',p.uid===U.uid));
-(cloud.ann||[]).forEach(a=>hit('a'+a.id,a.ts,a.t||a.title||a.text||'নতুন ঘোষণা','notifications'))},2000);
+addEventListener('click',()=>{if('Notification' in window&&Notification.permission==='default'&&U)Notification.requestPermission()});
+function beep(){const [,f,type]=SP[G('snd','chime')]||SP.chime;if(!f.length)return;try{f.forEach((x,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.15;o.type=type;o.frequency.value=x;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(type==='square'?.08:.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.start(t);o.stop(t+.6)})}catch(e){}navigator.vibrate&&navigator.vibrate([60,40,60,40,120])}
+function nAlert(name,text,tag,page,open){const act=()=>open?open():go(page);
+if(document.hidden&&window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification(name,{body:text,tag:tag+name,renotify:true,vibrate:[120,60,120],icon:'icon-192.png'})).catch(()=>{});
+document.getElementById('nbar')?.remove();clearTimeout(hnT);const d=document.createElement('div');d.id='nbar';
+d.style.cssText='position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:1000;background:#f8f4e3;color:#123;border:2px solid #e8c75a;border-radius:18px;padding:12px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 18px rgba(0,0,0,.45);touch-action:none;transform:translateY(-140%);transition:transform .3s';
+d.innerHTML=`<div class="av" style="width:44px;height:44px;flex:none">${esc([...name][0]||'?')}</div><div style="flex:1;min-width:0"><small>${esc(tag)}</small><b style="display:block">${esc(name)}</b><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(text)}</div></div><b>✕</b>`;
+document.body.appendChild(d);requestAnimationFrame(()=>d.style.transform='none');let y=0;
+d.onpointerdown=e=>y=e.clientY;d.onpointerup=e=>{d.remove();if(e.clientY-y>-25&&e.target.textContent!=='✕')act()};
+hnT=setTimeout(()=>d.remove(),5000);beep()}
+setInterval(()=>{if(!U)return;const hit=(k,ts,a,quiet)=>{if(nSeen.has(k))return;nSeen.add(k);if(!quiet&&ts>nStart)nAlert(...a)};
+cloud.chats.forEach(c=>{const o=c.members.find(x=>x!==U.uid);hit('c'+c.id+c.lt,c.lt,[nameOf(o,c),c.last,'নতুন মেসেজ','messages',()=>openC(o)],!document.hidden&&cur==='cchat'&&CC&&CC.id===c.id)});
+cloud.posts.forEach(p=>{if(p.uid!==U.uid)return hit('p'+p.id,p.ts,['কমিউনিটি',p.t||'নতুন ছবি','নতুন পোস্ট','community']);
+const n=new Set([...(p.likedBy||[]),...Object.keys(p.rx||{})].filter(x=>x!==U.uid)).size;if(n)hit('r'+p.id+n,Date.now(),['আপনার পোস্ট',bn(n)+' জন রিয়াক্ট দিয়েছেন','রিয়াকশন','community'],Date.now()-nStart<8000)});
+(cloud.qs||[]).forEach(q=>{const n=(q.cm||[]).length+(q.a?1:0);if(q.uid===U.uid&&n)hit('q'+q.id+n,Date.now(),['প্রশ্নোত্তর','আপনার প্রশ্নের উত্তর এসেছে','নতুন উত্তর','qa'],Date.now()-nStart<8000)});
+(cloud.ann||[]).forEach(a=>hit('a'+a.id,a.ts,['ঘোষণা',a.t||a.title||a.text||'নতুন ঘোষণা','অ্যাডমিন','notifications']))},2000);
+const onf=S.notifications;S.notifications=()=>onf()+`<div class="pad"><div class="card"><b>নোটিফিকেশনের সুর</b><select class="in" onchange="P('snd',this.value);beep()">${Object.entries(SP).map(([k,v])=>`<option value="${k}" ${G('snd','chime')===k?'selected':''}>${v[0]}</option>`).join('')}</select></div></div>`;
+const atRoot=()=>cur==='home'||cur==='login'||cur==='splash';
+addEventListener('click',()=>setTimeout(()=>{if(atRoot())return;let i=history.state?.i||0;const need=hist.length+1;while(i<need)history.pushState({i:++i},'')}),true);
+addEventListener('popstate',e=>{if(!atRoot())back();else if(e.state?.i)history.go(-e.state.i)});
 ['addPost','sc','aq','clk'].forEach(n=>{const f=window[n];window[n]=function(...a){if(BAN)return toast('আপনার অ্যাকাউন্ট সীমাবদ্ধ');return f.apply(this,a)}})}
 function rep(id){if(!FB||!U)return;const r=prompt('রিপোর্টের কারণ লিখুন');if(r&&r.trim())FB.d.collection('reports').add({by:U.uid,postId:id,text:r.trim(),ts:Date.now()}).then(()=>toast('রিপোর্ট পাঠানো হয়েছে')).catch(()=>toast('পাঠানো যায়নি'))}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
