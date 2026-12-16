@@ -56,6 +56,24 @@ nav button{font-size:10px;color:#9db8a8;display:flex;flex-direction:column;align
 .globe{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#4fc3a1,#136a8c 45%,#06243a 80%);box-shadow:0 0 50px #3fd0ff55;font:900 64px Georgia,serif;color:var(--gold)}
 .logo{border:0!important;border-radius:10px;background:var(--i-logo) center/contain no-repeat!important}.globe{border-radius:0;box-shadow:none;background:var(--i-logo) center/contain no-repeat!important}
 nav button span{filter:grayscale(1) brightness(1.4);opacity:.75}nav button.on span{filter:none;opacity:1}.li{padding:12px 0}.card.li{margin-bottom:10px}
+html[data-th=blue]{--bg:#05183a;--bg2:#123f8f;--g:#2f7bff}
+html[data-th=blue] body:not(.l) #app::before,html[data-th=blue] .hbn,html[data-th=blue] .pi{filter:hue-rotate(65deg)}
+html[data-th=blue] .btn:not(.s),html[data-th=blue] .tile{background:linear-gradient(#2f7bff,#0b4fd0);border-color:var(--gold)}
+html[data-th=blue] nav{background:#04102a}
+html[data-th=blue] .ar{color:#0b4fd0}
+html[data-th=red]{--bg:#2c060c;--bg2:#7a1424;--g:#e8384f}
+html[data-th=red] body:not(.l) #app::before,html[data-th=red] .hbn,html[data-th=red] .pi{filter:hue-rotate(210deg)}
+html[data-th=red] .btn:not(.s),html[data-th=red] .tile{background:linear-gradient(#e8384f,#a9142a);border-color:var(--gold)}
+html[data-th=red] nav{background:#22040a}
+html[data-th=red] .ar{color:#a9142a}
+html[data-th=pink]{--bg:#2c0620;--bg2:#7a1458;--g:#ee3d9d}
+html[data-th=pink] body:not(.l) #app::before,html[data-th=pink] .hbn,html[data-th=pink] .pi{filter:hue-rotate(180deg)}
+html[data-th=pink] .btn:not(.s),html[data-th=pink] .tile{background:linear-gradient(#ee3d9d,#b01670);border-color:var(--gold)}
+html[data-th=pink] nav{background:#220418}
+html[data-th=pink] .ar{color:#b01670}
+html[data-glass] .card{background:#fffc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1.5px solid #fff;border-radius:24px;box-shadow:0 10px 28px #0005,inset 0 1px 0 #fff}
+html[data-glass] .tile,html[data-glass] .tab:not(.on),html[data-glass] .ib{background:#ffffff33;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1.5px solid #ffffffaa;border-radius:20px;color:#fff}
+html[data-glass] nav{background:#ffffff26;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:26px 26px 0 0}
 </style></head><body>
 <div id="app"><div id="v"></div></div>
 <nav id="nv"></nav><div id="toast"></div>
@@ -287,9 +305,9 @@ const n=new Set([...(p.likedBy||[]),...Object.keys(p.rx||{})].filter(x=>x!==U.ui
 (cloud.qs||[]).forEach(q=>{const n=(q.cm||[]).length+(q.a?1:0);if(q.uid===U.uid&&n)hit('q'+q.id+n,Date.now(),['প্রশ্নোত্তর','আপনার প্রশ্নের উত্তর এসেছে','নতুন উত্তর','qa'],Date.now()-nStart<8000)});
 (cloud.ann||[]).forEach(a=>hit('a'+a.id,a.ts,['ঘোষণা',a.t||a.title||a.text||'নতুন ঘোষণা','অ্যাডমিন','notifications']))},2000);
 const onf=S.notifications;S.notifications=()=>onf()+`<div class="pad"><div class="card"><b>নোটিফিকেশনের সুর</b><select class="in" onchange="P('snd',this.value);beep()">${Object.entries(SP).map(([k,v])=>`<option value="${k}" ${G('snd','chime')===k?'selected':''}>${v[0]}</option>`).join('')}</select></div></div>`;
-const atRoot=()=>cur==='home'||cur==='login'||cur==='splash';
-addEventListener('click',()=>setTimeout(()=>{if(atRoot())return;let i=history.state?.i||0;const need=hist.length+1;while(i<need)history.pushState({i:++i},'')}),true);
-addEventListener('popstate',e=>{if(!atRoot())back();else if(e.state?.i)history.go(-e.state.i)});
+const thApply=()=>{const h=document.documentElement;h.dataset.th=G('th','green');h.toggleAttribute('data-glass',!!G('glass',false))};thApply();
+function thSet(k,v){P(k,v);thApply();render()}
+const ost=S.settings;S.settings=()=>ost()+`<div class="pad"><div class="card"><b>থিমের রং</b><div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">${[['green','🟢 সবুজ'],['blue','🔵 নীল'],['red','🔴 লাল'],['pink','🌸 পিংক']].map(t=>`<button class="btn s" style="${G('th','green')===t[0]?'outline:2px solid var(--g)':''}" onclick="thSet('th','${t[0]}')">${t[1]}</button>`).join('')}</div><button class="btn s full" onclick="thSet('glass',!G('glass',false))">🪟 কাচের (glass) স্টাইল: ${G('glass',false)?'চালু':'বন্ধ'}</button></div></div>`;
 ['addPost','sc','aq','clk'].forEach(n=>{const f=window[n];window[n]=function(...a){if(BAN)return toast('আপনার অ্যাকাউন্ট সীমাবদ্ধ');return f.apply(this,a)}})}
 function rep(id){if(!FB||!U)return;const r=prompt('রিপোর্টের কারণ লিখুন');if(r&&r.trim())FB.d.collection('reports').add({by:U.uid,postId:id,text:r.trim(),ts:Date.now()}).then(()=>toast('রিপোর্ট পাঠানো হয়েছে')).catch(()=>toast('পাঠানো যায়নি'))}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -297,5 +315,12 @@ let IP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();IP=e})
 addEventListener('appinstalled',()=>{IP=null;toast('অ্যাপ ইনস্টল হয়েছে')});
 function inst(){if(IP){IP.prompt();IP=null}else toast('ক্রোম মেনু (⋮) থেকে "Add to Home screen" বা "Install app" চাপুন')}
 const ost=S.settings;S.settings=()=>{const h=ost();if(matchMedia('(display-mode: standalone)').matches)return h;return h.replace(`<div class="li" onclick="go('about')">`,`<div class="li" onclick="inst()"><span style="font-size:20px">📲</span><div><b>অ্যাপ ইনস্টল করুন</b></div><span>›</span></div><div class="li" onclick="go('about')">`)};
+</script>
+<script>
+(()=>{const root=()=>cur==='home'||cur==='login'||cur==='splash';let n=0;
+const fill=()=>{const need=root()?0:hist.length+1;while(n<need)history.pushState({i:++n},'')};
+addEventListener('click',()=>{fill();setTimeout(fill)},true);
+const os=S.settings;S.settings=()=>os()+'<p style="text-align:center;color:var(--gold)">অ্যাপ সংস্করণ: ৫</p>';
+addEventListener('popstate',e=>{n=e.state?.i||0;if(!root())back();if(root()&&n)history.go(-n)});})();
 </script>
 </body></html>
