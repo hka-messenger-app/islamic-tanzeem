@@ -230,8 +230,8 @@ let REC=null,pUn=[],PR={},pC=[],pM=[],pX=[],pHide=false;
 const auTag=u=>/^data:audio\/[a-z0-9]+(;codecs=[a-z0-9.]+)?;base64,[A-Za-z0-9+\/=]+$/i.test(u||'')?`<audio controls src="${u}" style="max-width:100%;width:240px"></audio>`:'';
 async function record(btn,max,done){if(REC){REC.stop();return}if(BAN)return toast('আপনার অ্যাকাউন্ট সীমাবদ্ধ');
 let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return toast('মাইক্রোফোনের অনুমতি দিন')}
-const r=new MediaRecorder(st,{audioBitsPerSecond:24000}),parts=[],label=btn.textContent;let sec=0;REC=r;btn.textContent='⏹ 0';
-const tm=setInterval(()=>{btn.textContent='⏹ '+bn(++sec);if(sec>=max)r.stop()},1000);
+const r=new MediaRecorder(st,{audioBitsPerSecond:24000}),parts=[],label=btn.textContent;let sec=0;const t0=Date.now();REC=r;btn.textContent='⏹ 0';
+const tm=setInterval(()=>{btn.textContent='⏹ '+bn(sec=Math.floor((Date.now()-t0)/1000));if(sec>=max&&r.state==='recording')r.stop()},500);
 r.ondataavailable=e=>parts.push(e.data);
 r.onstop=()=>{clearInterval(tm);st.getTracks().forEach(t=>t.stop());REC=null;btn.textContent=label;if(r.drop)return;const f=new FileReader();f.onload=()=>done(f.result);f.readAsDataURL(new Blob(parts,{type:r.mimeType}))};r.start()}
 function voiceChat(btn){const c=CC,to=nameOf(c.o);record(btn,60,au=>{const t=Date.now();FB.d.collection('chats/'+c.id+'/messages').add({from:U.uid,t:'🎤 ভয়েস মেসেজ',au,ts:t}).then(()=>FB.d.doc('chats/'+c.id).update({last:'🎤 ভয়েস মেসেজ',lt:t,names:{[U.uid]:me(),[c.o]:to}})).catch(()=>toast('ভয়েস যায়নি'))})}
@@ -250,9 +250,10 @@ function pSet(s,a,keep){if(REC)return toast('আগে রেকর্ড বন
 room().set({uid:keep?U.uid:'',n:keep?me():'',s,a,ts:Date.now()}).catch(()=>toast('অন্য কেউ এখন পড়ছেন'))}
 function pRec(b){const s=PR.s||1,a=PR.a||1;record(b,120,au=>room().collection('clips').add({uid:U.uid,n:me(),au,s,a,ts:Date.now()}).then(()=>toast('তিলাওয়াত পাঠানো হয়েছে')).catch(()=>toast('পাঠানো যায়নি')))}
 function pPaint(){if(!$('#pc'))return;const box='<div class="card" style="margin:8px 0">',my=(pX.find(x=>x.id===U.uid)||{}).e;
-$('#pc').innerHTML=pC.slice().reverse().map(c=>`${box}<b>${esc(c.n)}</b> <small>${SU[c.s-1]?SU[c.s-1][1]:''} ${bn(c.a||1)}</small><br>${auTag(c.au)}</div>`).join('');
+$('#pc').innerHTML=pC.slice().reverse().map(c=>`${box}<b>${esc(c.n)}</b> <small>${SU[c.s-1]?SU[c.s-1][1]:''} ${bn(c.a||1)}</small><br>${auTag(c.au)}${c.uid===U.uid||ADM?`<br><button class="btn s" onclick="pDel('${c.id}')">🗑️ মুছুন</button>`:''}</div>`).join('');
 $('#px').innerHTML=['❤️','👍','👏','🤩'].map(e=>`<button class="btn s" style="${my===e?'outline:2px solid var(--g)':''}" onclick="pReact('${e}')">${e} ${bn(pX.filter(x=>x.e===e).length)}</button>`).join(' ');
 $('#pm').innerHTML=pM.map(c=>`${box}<b>${esc(c.n)}</b><div>${esc(c.t)}</div><button onclick="pLike('${c.id}')">❤️ ${bn(Object.keys(c.rx||{}).length)}</button>${c.uid===U.uid||ADM?` <button onclick="room().collection('comments').doc('${c.id}').delete()">মুছুন</button>`:''}</div>`).join('')}
+function pDel(id){room().collection('clips').doc(id).delete().then(()=>toast('রেকর্ড মুছে ফেলা হয়েছে')).catch(()=>toast('মোছা যায়নি'))}
 function pReact(e){const d=room().collection('reactions').doc(U.uid);((pX.find(x=>x.id===U.uid)||{}).e===e?d.delete():d.set({e})).catch(()=>toast('রিয়াক্ট হয়নি'))}
 function pLike(id){const c=pM.find(x=>x.id===id),F=firebase.firestore.FieldValue;room().collection('comments').doc(id).update({['rx.'+U.uid]:(c.rx||{})[U.uid]?F.delete():'❤️'}).catch(()=>toast('হয়নি'))}
 function pSend(){const el=$('#pi'),v=el.value.trim();if(!v)return;el.value='';room().collection('comments').add({uid:U.uid,n:me(),t:v,ts:Date.now()}).catch(()=>{el.value=v;toast('কমেন্ট যায়নি')})}
@@ -266,6 +267,16 @@ cloud.chats.forEach(c=>{const o=c.members.find(x=>x!==U.uid);L.push(['✉️',na
 cloud.posts.forEach(p=>{if(p.uid!==U.uid)return L.push(['🕌','কমিউনিটিতে নতুন পোস্ট: '+(p.t||'ছবি').slice(0,40),p.ts,'community']);
 const n=new Set([...(p.likedBy||[]),...Object.keys(p.rx||{})].filter(x=>x!==U.uid)).size;if(n)L.push(['⭐','আপনার পোস্টে '+bn(n)+' জন রিয়াক্ট দিয়েছেন',p.ts,'community'])});
 return ono().replace(/<div class="card">[\s\S]*$/,()=>'<div class="card">'+(L.sort((a,b)=>(b[2]||0)-(a[2]||0)).slice(0,30).map(x=>`<div class="li" onclick="go('${x[3]}')"><span style="font-size:24px">${x[0]}</span><div><b>${esc(x[1])}</b><p>${ago(x[2])}</p></div></div>`).join('')||'<p class="mut">এখনো কোনো নোটিফিকেশন নেই।</p>')+'</div></div>')};
+const nStart=Date.now(),nSeen=new Set();let AC=null;
+addEventListener('pointerdown',()=>{try{AC=AC||new AudioContext();AC.resume()}catch(e){}});
+function beep(){try{const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.frequency.value=880;g.gain.value=.2;o.start();o.stop(AC.currentTime+.25)}catch(e){}navigator.vibrate&&navigator.vibrate(200)}
+function nAlert(text,page){beep();document.getElementById('nbar')?.remove();const d=document.createElement('div');d.id='nbar';d.textContent='🔔 '+text;
+d.style.cssText='position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:1000;background:#f8f4e3;color:#123;border:2px solid #e8c75a;border-radius:14px;padding:14px;font-weight:bold;box-shadow:0 4px 14px rgba(0,0,0,.4)';
+d.onclick=()=>{d.remove();go(page)};document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}
+setInterval(()=>{if(!U)return;const hit=(k,ts,text,page,quiet)=>{if(nSeen.has(k))return;nSeen.add(k);if(!quiet&&ts>nStart)nAlert(text.slice(0,80),page)};
+cloud.chats.forEach(c=>{const o=c.members.find(x=>x!==U.uid);hit('c'+c.id+c.lt,c.lt,nameOf(o,c)+': '+c.last,'messages',cur==='cchat'&&CC&&CC.id===c.id)});
+cloud.posts.forEach(p=>hit('p'+p.id,p.ts,'নতুন পোস্ট: '+(p.t||'ছবি'),'community',p.uid===U.uid));
+(cloud.ann||[]).forEach(a=>hit('a'+a.id,a.ts,a.t||a.title||a.text||'নতুন ঘোষণা','notifications'))},2000);
 ['addPost','sc','aq','clk'].forEach(n=>{const f=window[n];window[n]=function(...a){if(BAN)return toast('আপনার অ্যাকাউন্ট সীমাবদ্ধ');return f.apply(this,a)}})}
 function rep(id){if(!FB||!U)return;const r=prompt('রিপোর্টের কারণ লিখুন');if(r&&r.trim())FB.d.collection('reports').add({by:U.uid,postId:id,text:r.trim(),ts:Date.now()}).then(()=>toast('রিপোর্ট পাঠানো হয়েছে')).catch(()=>toast('পাঠানো যায়নি'))}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
