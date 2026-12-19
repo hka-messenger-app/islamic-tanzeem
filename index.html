@@ -148,6 +148,35 @@ html[data-th] .hero .ar{color:#fff}
 .lic{width:54px;height:54px;flex:none;border-radius:50%}.lgo{width:30px;height:30px;flex:none;border-radius:50%;background:#0b7a35;color:#fff;font-size:22px;font-weight:bold;display:flex;align-items:center;justify-content:center}
 .bgt{position:relative;flex:0 0 30%;height:90px;border:2px solid #cdd8c4;border-radius:16px;background:#e5ebda center/cover;color:#fff;overflow:hidden;font-family:inherit;display:flex;align-items:flex-end;justify-content:center;padding:0}.bgt span{width:100%;background:#000a;font-size:12px;padding:3px}.bgt.on{border:3px solid #f3d675;box-shadow:0 0 8px #0b7a35}.bgt.up{flex-direction:column;align-items:center;justify-content:center;font-size:26px;color:#10301f}.bgt.up span{background:none;color:#10301f}
 html.hasbg #app::before{background:linear-gradient(#0004,#0009),var(--i-bg) center/cover no-repeat}
+html[data-ms=masjid] .bub:not(.me){background:#e6f5e8!important;color:#1a1a1a!important;border:2px solid #0d6b36!important}
+html[data-ms=masjid] .bub.me{background:#c9f0cf!important;color:#0b4f2a!important;border:2px solid #e8c45a!important}
+html[data-ms=masjid] .bub:not(.me)::after{content:"🕌";position:absolute;top:-11px;left:-5px;font-size:15px}
+html[data-ms=masjid] .bub.me::after{content:"🕌";position:absolute;top:-11px;right:-5px;font-size:15px}
+html[data-ms=chand] .bub:not(.me){background:#dce6ff!important;color:#1a1a1a!important;border:2px solid #1b3a8a!important}
+html[data-ms=chand] .bub.me{background:#13286b!important;color:#ffffff!important;border:2px solid #9fc0ff!important}
+html[data-ms=chand] .bub:not(.me)::after{content:"🌙";position:absolute;top:-11px;left:-5px;font-size:15px}
+html[data-ms=chand] .bub.me::after{content:"🌙";position:absolute;top:-11px;right:-5px;font-size:15px}
+html[data-ms=ful] .bub:not(.me){background:#ffe3f2!important;color:#1a1a1a!important;border:2px solid #c01875!important}
+html[data-ms=ful] .bub.me{background:#8a1a7a!important;color:#ffffff!important;border:2px solid #f6a8d6!important}
+html[data-ms=ful] .bub:not(.me)::after{content:"🌸";position:absolute;top:-11px;left:-5px;font-size:15px}
+html[data-ms=ful] .bub.me::after{content:"🌸";position:absolute;top:-11px;right:-5px;font-size:15px}
+html[data-ms=sona] .bub:not(.me){background:#fffdf5!important;color:#1a1a1a!important;border:2px solid #d4a62a!important}
+html[data-ms=sona] .bub.me{background:#fff4cc!important;color:#4a3500!important;border:2px solid #e8c45a!important}
+html[data-ms=sona] .bub:not(.me)::after{content:"✨";position:absolute;top:-11px;left:-5px;font-size:15px}
+html[data-ms=sona] .bub.me::after{content:"✨";position:absolute;top:-11px;right:-5px;font-size:15px}
+html[data-ms=lonthon] .bub:not(.me){background:#fff0d6!important;color:#1a1a1a!important;border:2px solid #c87a10!important}
+html[data-ms=lonthon] .bub.me{background:#ffd37a!important;color:#3a2300!important;border:2px solid #e29a2a!important}
+html[data-ms=lonthon] .bub:not(.me)::after{content:"🏮";position:absolute;top:-11px;left:-5px;font-size:15px}
+html[data-ms=lonthon] .bub.me::after{content:"🏮";position:absolute;top:-11px;right:-5px;font-size:15px}
+html[data-ms=rat] .bub:not(.me){background:#2a1b5a!important;color:#fff!important;border:2px solid #6e4fd0!important}
+html[data-ms=rat] .bub.me{background:#41308a!important;color:#ffffff!important;border:2px solid #b9a6ff!important}
+html[data-ms=rat] .bub:not(.me)::after{content:"⭐";position:absolute;top:-11px;left:-5px;font-size:15px}
+html[data-ms=rat] .bub.me::after{content:"⭐";position:absolute;top:-11px;right:-5px;font-size:15px}
+html[data-ms] .bub{position:relative;border-radius:18px!important}html[data-ms=lonthon] .bub,html[data-ms=masjid] .bub{border-radius:22px 22px 22px 6px!important}
+.mst{flex:0 0 46%;border:2px solid #cdd8c4;border-radius:16px;padding:8px;background:#e5ebda;font-family:inherit;color:#10301f}.mst.on{border:3px solid #f3d675;box-shadow:0 0 8px #0b7a35}.mst small{display:block;margin-top:4px;font-weight:bold}.mst i{display:block;font-style:normal;font-size:12px;border-radius:14px;padding:6px 8px;position:relative}
+.hero{position:relative}.bned{position:absolute;right:8px;top:8px;z-index:2;width:36px;height:36px;border-radius:50%;border:2px solid #f3d675;background:#000a;color:#fff;font-size:17px}
+.hh{background:linear-gradient(#000b,#0000);border-radius:0 0 18px 18px}.hh b,.hh small{text-shadow:0 1px 5px #000}.hh .ib{background:#0008;color:#fff}
+.fbt{border:1.5px solid #0b7a35;background:#fff;color:#0b7a35;border-radius:14px;padding:2px 10px;font-size:12px;font-weight:bold;font-family:inherit;margin-left:6px}.fbt.on{background:#0b7a35;color:#fff}
 </style></head><body>
 <div id="app"><div id="v"></div></div>
 <nav id="nv"></nav><div id="toast"></div>
@@ -180,7 +209,7 @@ const tabs=(a,on,fn)=>`<div class="tabs">${a.map(x=>`<button class="tab ${x[0]==
 const post=p=>`<div class="card"><div class="row"><div class="av">${esc([...p.n][0])}</div><div><b>${esc(p.n)}</b><div class="mut">ET Community</div></div></div><p>${esc(p.t)}</p>${p.im?'<div class="pi"></div>':''}<div class="acts"><button class="${liked.includes(p.id)?'lk':''}" onclick="lk(${p.id})">❤ ${bn(p.l+(liked.includes(p.id)?1:0))}</button><button onclick="toast('কমেন্ট শীঘ্রই আসছে')">💬 ${bn(p.c)}</button><button onclick="sh(${p.id})">↗ ${bn(p.s)}</button></div></div>`;
 const S={
 splash:()=>`<div class="splash"><div style="width:min(74%,300px);aspect-ratio:1;background:var(--i-logo) center/contain no-repeat;filter:drop-shadow(0 0 30px #e8c65c88)"></div></div>`,
-home:()=>`<div class="bar hh"><span class="logo">ET</span><div style="flex:1;text-align:center"><b>ISLAMIC TANZEEM (ET)</b><small>— Deen • Duniya • Ummah —</small></div><button class="ib" onclick="go('notifications')">🔔</button><button class="ib" onclick="go('settings')">⚙️</button></div><div class="pad"><div class="hero"><div class="ar" dir="rtl">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div><p>“নিশ্চয় কষ্টের সাথে<br>রয়েছে সহজতা।”</p><span>— সূরা আল-ইনশিরাহ (৯৪:৬)</span></div>
+home:()=>`<div class="bar hh"><span class="logo">ET</span><div style="flex:1;text-align:center"><b>ISLAMIC TANZEEM (ET)</b><small>— Deen • Duniya • Ummah —</small></div><button class="ib" onclick="go('notifications')">🔔</button><button class="ib" onclick="go('settings')">⚙️</button></div><div class="pad">${heroHtml()}
 <div class="greet"><div class="av">${esc([...me()][0]||'?')}</div><div style="flex:1;min-width:0"><small>আসসালামু আলাইকুম,</small><b>${esc(me())} 👑</b><em>আল্লাহর পথে, সর্বসময়...</em></div><div class="dt">📅 আজকের তারিখ<br>${new Date().toLocaleDateString((G('lang')==='en'?'en-GB':'bn-BD'),{day:'numeric',month:'long',year:'numeric'})}<br>(${new Date().toLocaleDateString((G('lang')==='en'?'en-GB':'bn-BD'),{weekday:'long'})})</div></div>
 <div class="grid">${[['📖','কুরআন','পড়ুন ও জানুন','quran'],['📚','হাদিস','পড়ুন ও জানুন','hadith'],['🎓','শিক্ষা','শিখুন ও পালন করুন','learn'],['👥','কমিউনিটি','সাথে থাকুন','community'],['❓','প্রশ্নোত্তর','জানুন ও জিজ্ঞাসা করুন','qa'],['🤲','আমল','পালন করুন','amal'],['📝','ডায়েরি','আপনার ডায়েরি','diary'],['📋','মুখস্থ কুরআন প্র্যাকটিস','অনুশীলন করুন','practice'],['⚙️','সেটিংস','অ্যাপ সেটিংস','settings']].map(t=>`<button class="tile r" onclick="go('${t[3]}')"><i>${t[0]}</i><span><b>${t[1]}</b><small>${t[2]}</small></span><u>›</u></button>`).join('')}</div>
 <div class="hday" onclick="go('hadith')"><div>📢 <b>আজকের হাদিস</b><u>দেখুন বিস্তারিত →</u></div><p>“তোমাদের মধ্যে সেই সর্বোত্তম, যে তার পরিবারের কাছে উত্তম।”<br><small>— জামে তিরমিজি</small></p></div></div>`,
@@ -268,7 +297,7 @@ const oap=addPost;addPost=function(){if(!U)return oap();const v=$('#pt').value.t
 function clk(id){const p=cloud.posts.find(x=>x.id===id);if(!p)return;const L=(p.likedBy||[]).includes(U.uid),F=firebase.firestore.FieldValue;FB.d.doc('posts/'+id).update({likedBy:L?F.arrayRemove(U.uid):F.arrayUnion(U.uid),likes:F.increment(L?-1:1)}).catch(()=>toast('লাইক হয়নি'))}
 function cdel(id){if(confirm('পোস্টটি মুছবেন?'))FB.d.doc('posts/'+id).delete().catch(()=>toast('মোছা যায়নি'))}
 function sh2(id){const p=cloud.posts.find(x=>x.id===id);if(!p)return;if(navigator.share)navigator.share({title:'ISLAMIC TANZEEM',text:p.t}).catch(()=>{});else{navigator.clipboard?.writeText(p.t).catch(()=>{});toast('লেখা কপি করা হয়েছে')}}
-const ul=()=>cloud.users.filter(x=>(x.name||'').toLowerCase().includes(uq.toLowerCase())).map(x=>`<div class="li" onclick="uOpen('${x.id}')"><div class="av">${esc([...(x.name||'?')][0])}</div><div style="flex:1"><b>${esc(x.name||'সদস্য')}</b><p>প্রোফাইল দেখুন</p></div><span class="mgo" onclick="event.stopPropagation();openC('${x.id}')">💬</span></div>`).join('')||'<span class="mut">কেউ নেই। বন্ধুকে অ্যাপে রেজিস্টার করতে বলুন।</span>';
+const ul=()=>cloud.users.filter(x=>(x.name||'').toLowerCase().includes(uq.toLowerCase())).map(x=>`<div class="li" onclick="uOpen('${x.id}')"><div class="av">${esc([...(x.name||'?')][0])}</div><div style="flex:1"><b>${esc(x.name||'সদস্য')}</b><p>${fbtn(x.id)}</p></div><span class="mgo" onclick="event.stopPropagation();openC('${x.id}')">💬</span></div>`).join('')||'<span class="mut">কেউ নেই। বন্ধুকে অ্যাপে রেজিস্টার করতে বলুন।</span>';
 const om=S.messages;S.messages=()=>{if(!U)return om();const cs=cloud.chats.map(c=>{const o=c.members.find(x=>x!==U.uid);return `<div class="li" onclick="openC('${o}')"><div class="av">${esc([...nameOf(o,c)][0]||'?')}</div><div><b>${esc(nameOf(o,c))}</b><p>${esc(c.last)}</p></div></div>`}).join('');return `<div class="bar"><span style="width:38px"></span><h1>বার্তা</h1><span style="width:38px"></span></div><div class="pad"><div class="card"><b>চ্যাট</b>${cs||'<p class="mut">এখনো কোনো চ্যাট নেই। নিচের সদস্য তালিকা থেকে শুরু করুন।</p>'}</div><input class="in" style="background:#fff" placeholder="সদস্য খুঁজুন..." oninput="uq=this.value;$('#ul').innerHTML=ul()"><div class="card" id="ul">${ul()}</div></div>`};
 function openC(o){const id=[U.uid,o].sort().join('_');CC={id,o};cloud.msgs=[];un.m&&un.m();
 FB.d.doc('chats/'+id).set({members:[U.uid,o]},{merge:true}).then(()=>{un.m=FB.d.collection('chats/'+id+'/messages').orderBy('ts').limitToLast(100).onSnapshot(s=>{cloud.msgs=s.docs.map(d=>({id:d.id,...d.data()}));const m=$('#ms');if(cur==='cchat'&&m){m.innerHTML=bub();m.scrollTop=m.scrollHeight}})}).catch(()=>toast('চ্যাট খোলা যায়নি'));go('cchat')}
@@ -482,7 +511,7 @@ return `<div class="shead"><button class="ib" onclick="back()">←</button></div
 ${sec('🎨 লেখার আকার',['ছোট','মাঝারি','বড়'].map((t,i)=>pill(fs===i,t,`P('fs',${i});document.documentElement.dataset.fs=${i};render()`)).join(''))}
 ${sec('🔤 ভাষা / Language',pill(!en,'বাংলা',"setLang('bn')")+pill(en,'English',"setLang('en')"))}
 ${sec('🎨 থিমের রং',[['green','🟢 সবুজ'],['blue','🔵 নীল'],['red','🔴 লাল'],['pink','🌸 পিংক']].map(t=>pill(th===t[0],t[1],`thSet('th','${t[0]}')`)).join('')+`<button style="flex-basis:100%" class="${G('glass',false)?'on':''}" onclick="thSet('glass',!G('glass',false))">🪟 কাচের (glass) স্টাইল</button>`)}
-${bgSec()}<p style="text-align:center;color:var(--gold)">অ্যাপ সংস্করণ: ২৫</p></div>`};
+${msSec()}${bgSec()}<p style="text-align:center;color:var(--gold)">অ্যাপ সংস্করণ: ২৮</p></div>`};
 const na=nAlert;nAlert=(...a)=>{if(G('nt',1))na(...a)}})();
 </script>
 <script>
@@ -499,7 +528,7 @@ ${U?`<div class="pcount"><b>${bn(posts)}</b><br><small>পোস্ট</small></
 <script>
 (()=>{const old=S.messages;S.messages=()=>{if(!U)return old();
 const on=o=>{const v=cloud.users.find(x=>x.id===o)?.lastSeen;return Date.now()-(v?.toMillis?v.toMillis():+v||0)<120000};
-const cs=cloud.chats.map(c=>{const o=c.members.find(x=>x!==U.uid),n=nameOf(o,c);return `<div class="li" onclick="openC('${o}')"><div class="av">${esc([...n][0]||'?')}</div><div style="flex:1;min-width:0"><b>${esc(n)}</b><p>${on(o)?'<span class="onl">অনলাইন ●</span> ':''}${esc(c.last||'')}</p></div><span class="mgo">💬</span></div>`}).join('');
+const cs=cloud.chats.map(c=>{const o=c.members.find(x=>x!==U.uid),n=nameOf(o,c);return `<div class="li" onclick="openC('${o}')"><div class="av" onclick="event.stopPropagation();uOpen('${o}')">${esc([...n][0]||'?')}</div><div style="flex:1;min-width:0"><b onclick="event.stopPropagation();uOpen('${o}')">${esc(n)}</b> ${fbtn(o)}<p>${on(o)?'<span class="onl">অনলাইন ●</span> ':''}${esc(c.last||'')}</p></div><span class="mgo">💬</span></div>`}).join('');
 return `<div class="mp"><div class="mhead"></div><div class="pad"><button class="mgrp" onclick="go('groups')">👥 গ্রুপ চ্যাট</button><div class="mbox"><h4>💬 চ্যাট</h4>${cs||'<p>এখনো কোনো চ্যাট নেই। নিচের সদস্য তালিকা থেকে শুরু করুন।</p>'}<input class="msearch" placeholder="🔍 সদস্য খুঁজুন..." oninput="uq=this.value;$('#ul').innerHTML=ul()"></div><div class="mbox" id="ul">${ul()}</div></div><div class="mfoot"></div></div>`}})();
 </script>
 <script>
@@ -540,5 +569,34 @@ function bgPick(inp){const f=inp.files[0];inp.value='';if(!f)return;const url=UR
 im.onload=()=>{URL.revokeObjectURL(url);let max=900,q=.7,d;do{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q);max*=.85;q-=.04}while(d.length>400000&&max>300);
 try{P('bgc',d);P('bgi','c');bgApply();render();toast('ব্যাকগ্রাউন্ড বদলানো হয়েছে')}catch(e){toast('ছবিটা বেশি বড়')}};
 im.onerror=()=>toast('ছবিটা খোলা যায়নি');im.src=url}
+</script>
+<script>
+const MS=[['d','সাধারণ'],['masjid','🕌 মসজিদ'],['chand','🌙 চাঁদ-তারা'],['ful','🌸 ফুল'],['sona','✨ সাদা-সোনা'],['lonthon','🏮 লণ্ঠন'],['rat','🌌 রাত']];
+const MSC={masjid:['#e6f5e8','#0d6b36','#c9f0cf','#e8c45a'],chand:['#dce6ff','#1b3a8a','#13286b','#9fc0ff'],ful:['#ffe3f2','#c01875','#8a1a7a','#f6a8d6'],sona:['#fffdf5','#d4a62a','#fff4cc','#e8c45a'],lonthon:['#fff0d6','#c87a10','#ffd37a','#e29a2a'],rat:['#2a1b5a','#6e4fd0','#41308a','#b9a6ff']};
+const msApply=()=>{const m=G('ms','d');m==='d'?delete document.documentElement.dataset.ms:document.documentElement.dataset.ms=m};msApply();
+const msSec=()=>{const c=G('ms','d');return `<div class="ssec"><h4>💬 মেসেজ স্টাইল</h4><div>${MS.map(([k,l])=>{const p=MSC[k]||['#fff','#bbb','#d9fdd3','#bbb'];return `<button class="mst ${c===k?'on':''}" onclick="msSet('${k}')"><i style="background:${p[0]};border:2px solid ${p[1]}">হাই</i><i style="background:${p[2]};border:2px solid ${p[3]};margin-top:4px;text-align:right">আসসালামু আলাইকুম</i><small>${l}</small></button>`}).join('')}</div></div>`};
+function msSet(k){P('ms',k);msApply();render()}
+</script>
+<script>
+let BN={},bnUn=null;
+const heroHtml=()=>{const b=BN||{},img=/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(b.img||'')?` style="background-image:linear-gradient(90deg,#04241a 30%,#04241a00 62%),url('${b.img}');background-position:left,right center;background-size:100% 100%,auto 100%;background-repeat:no-repeat"`:'';
+return `<div class="hero"${img}>${ADM?'<button class="bned" onclick="bnEdit()">✏️</button>':''}<div class="ar" dir="rtl">${esc(b.ar||'إِنَّ مَعَ الْعُسْرِ يُسْرًا')}</div><p>${b.bn?esc(b.bn):'“নিশ্চয় কষ্টের সাথে<br>রয়েছে সহজতা।”'}</p><span>${esc(b.ref||'— সূরা আল-ইনশিরাহ (৯৪:৬)')}</span></div>`};
+setInterval(()=>{if(U&&FB&&!bnUn)bnUn=FB.d.doc('settings/banner').onSnapshot(d=>{BN=d.exists?d.data():{};refresh('home')},()=>{bnUn=null})},2500);
+let bnImg=undefined;
+function bnEdit(){bnImg=undefined;const b=BN||{};sheet(`<b>✏️ ব্যানার বদলান (শুধু অ্যাডমিন)</b><input class="in" id="bn1" placeholder="আরবি আয়াত" value="${esc(b.ar||'')}" dir="rtl"><textarea class="in" id="bn2" rows="2" placeholder="বাংলা অনুবাদ">${esc(b.bn||'')}</textarea><input class="in" id="bn3" placeholder="সূত্র (যেমন: — সূরা আল-ইনশিরাহ ৯৪:৬)" value="${esc(b.ref||'')}"><label class="btn s full" style="display:block;text-align:center">🖼️ ব্যানারের ছবি বাছুন<input type="file" accept="image/*" hidden onchange="bnPick(this)"></label><button class="btn full" onclick="bnSave()">সেভ করুন</button><button class="btn s full" style="margin-top:8px" onclick="bnReset()">↺ আগের অবস্থায় ফিরুন</button>`)}
+function bnPick(inp){const f=inp.files[0];inp.value='';if(!f)return;const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(url);let max=800,q=.75,d;do{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q);max*=.85;q-=.04}while(d.length>300000&&max>250);bnImg=d;toast('ছবি বাছা হয়েছে, সেভ করুন')};im.onerror=()=>toast('ছবিটা খোলা যায়নি');im.src=url}
+function bnSave(){const g=i=>$('#'+i).value.trim(),d={ar:g('bn1').slice(0,300),bn:g('bn2').slice(0,400),ref:g('bn3').slice(0,120)};const img=bnImg===undefined?(BN||{}).img:bnImg;if(img)d.img=img;
+FB.d.doc('settings/banner').set(d).then(()=>toast('ব্যানার বদলানো হয়েছে ✓')).catch(()=>toast('বদলানো যায়নি (শুধু অ্যাডমিন পারবেন)'))}
+function bnReset(){if(confirm('ব্যানার আগের অবস্থায় ফেরাবেন?'))FB.d.doc('settings/banner').delete().then(()=>toast('আগের ব্যানার ফিরেছে')).catch(()=>toast('হয়নি'))}
+</script>
+<script>
+const FW={ing:new Set(),ers:new Set(),on:false,init:false};
+const fbtn=id=>id===U?.uid?'':`<button class="fbt ${FW.ing.has(id)?'on':''}" onclick="event.stopPropagation();follow2('${id}')">${FW.ing.has(id)?'✓ ফলো করছেন':FW.ers.has(id)?'➕ ফলো ব্যাক':'➕ ফলো'}</button>`;
+function follow2(id){const d=FB.d.doc('follows/'+U.uid+'_'+id);(FW.ing.has(id)?d.delete():d.set({a:U.uid,b:id})).catch(()=>toast('হয়নি, আবার চেষ্টা করুন'))}
+setInterval(()=>{if(!U||!FB||FW.on)return;FW.on=true;const er=()=>{FW.on=false};
+FB.d.collection('follows').where('a','==',U.uid).onSnapshot(q=>{FW.ing=new Set(q.docs.map(d=>d.data().b));refresh('messages')},er);
+FB.d.collection('follows').where('b','==',U.uid).onSnapshot(q=>{const first=!FW.init;FW.init=true;
+q.docChanges().forEach(c=>{if(c.type!=='added'||first||c.doc.metadata.hasPendingWrites)return;const a=c.doc.data().a;nAlert(nameOf(a),FW.ing.has(a)?'আপনাকে ফলো করেছেন':'আপনাকে ফলো করেছেন, ফলো ব্যাক করুন','নতুন ফলোয়ার','user',()=>uOpen(a))});
+FW.ers=new Set(q.docs.map(d=>d.data().a));refresh('messages')},er)},2000);
 </script>
 </body></html>
