@@ -380,7 +380,7 @@ const n=new Set([...(p.likedBy||[]),...Object.keys(p.rx||{})].filter(x=>x!==U.ui
 const onf=S.notifications;S.notifications=()=>onf()+`<div class="pad"><div class="card"><b>নোটিফিকেশনের সুর</b><select class="in" onchange="P('snd',this.value);beep()">${Object.entries(SP).map(([k,v])=>`<option value="${k}" ${G('snd','chime')===k?'selected':''}>${v[0]}</option>`).join('')}</select></div></div>`;
 ['addPost','sc','aq','clk'].forEach(n=>{const f=window[n];window[n]=function(...a){if(BAN)return toast('আপনার অ্যাকাউন্ট সীমাবদ্ধ');return f.apply(this,a)}})}
 function rep(id){if(!FB||!U)return;const r=prompt('রিপোর্টের কারণ লিখুন');if(r&&r.trim())FB.d.collection('reports').add({by:U.uid,postId:id,text:r.trim(),ts:Date.now()}).then(()=>toast('রিপোর্ট পাঠানো হয়েছে')).catch(()=>toast('পাঠানো যায়নি'))}
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});let rl=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl&&!sessionStorage.rl){sessionStorage.rl=1;location.reload()}rl=true})}
 let IP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();IP=e});
 addEventListener('appinstalled',()=>{IP=null;toast('অ্যাপ ইনস্টল হয়েছে')});
 function inst(){if(IP){IP.prompt();IP=null}else toast('ক্রোম মেনু (⋮) থেকে "Add to Home screen" বা "Install app" চাপুন')}
@@ -481,7 +481,7 @@ return `<div class="shead"><button class="ib" onclick="back()">←</button></div
 ${sec('🎨 লেখার আকার',['ছোট','মাঝারি','বড়'].map((t,i)=>pill(fs===i,t,`P('fs',${i});document.documentElement.dataset.fs=${i};render()`)).join(''))}
 ${sec('🔤 ভাষা / Language',pill(!en,'বাংলা',"setLang('bn')")+pill(en,'English',"setLang('en')"))}
 ${sec('🎨 থিমের রং',[['green','🟢 সবুজ'],['blue','🔵 নীল'],['red','🔴 লাল'],['pink','🌸 পিংক']].map(t=>pill(th===t[0],t[1],`thSet('th','${t[0]}')`)).join('')+`<button style="flex-basis:100%" class="${G('glass',false)?'on':''}" onclick="thSet('glass',!G('glass',false))">🪟 কাচের (glass) স্টাইল</button>`)}
-${bgSec()}<p style="text-align:center;color:var(--gold)">অ্যাপ সংস্করণ: ২৩</p></div>`};
+${bgSec()}<p style="text-align:center;color:var(--gold)">অ্যাপ সংস্করণ: ২৪</p></div>`};
 const na=nAlert;nAlert=(...a)=>{if(G('nt',1))na(...a)}})();
 </script>
 <script>
