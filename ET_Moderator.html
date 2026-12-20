@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1c0615"><title>ET Moderator</title><link rel="manifest" href="manifest-mod.json"><link rel="icon" href="favicon-mod.png"><link rel="apple-touch-icon" href="apple-touch-icon-mod.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ET Mod">
+<style>
+:root{--g:#d6279b;--gold:#ff8fd8;--ink:#12301f;--mut:#667a6d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#6b1450,#1c0615 60%) fixed;color:#fff;font-family:system-ui,"Noto Sans Bengali",sans-serif;min-height:100dvh}
+#v{max-width:560px;margin:auto;padding:14px 14px 90px}
+button,input,textarea{font:inherit}button{border:0;cursor:pointer;color:inherit;background:none}
+h1{color:var(--gold);font-size:20px;margin:6px 0 12px}h3{color:var(--gold);margin:16px 0 8px}
+.card{background:#f8f4e4;color:var(--ink);border-radius:14px;padding:12px;margin-bottom:10px}.card p{margin:6px 0;font-size:14px;line-height:1.6}.mut{color:var(--mut);font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.st{background:linear-gradient(160deg,#a31d78,#5a0f43);border:1.5px solid var(--gold);border-radius:14px;padding:14px;text-align:center}.st b{display:block;font-size:28px;color:var(--gold)}
+.in{width:100%;border:1.5px solid #d9d4bb;border-radius:12px;padding:11px;background:#fff;color:var(--ink);margin:6px 0;outline:0}
+.btn{background:var(--g);color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;margin:4px 4px 0 0}.btn.r{background:#c0392b}.btn.s{background:#dfe6dc;color:var(--ink)}.btn.f{width:100%;padding:12px}
+.row{display:flex;align-items:center;gap:10px}.row>div{flex:1;min-width:0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;background:#dfe6dc;margin-left:4px}.tag.b{background:#f5c6c0}.tag.p{background:#fbe8a6}
+nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:#1a0513;border-top:1.5px solid var(--gold);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+nav button{font-size:10px;color:#9db8a8;display:flex;flex-direction:column;align-items:center}nav button i{font-style:normal;font-size:20px}nav button.on{color:var(--gold);font-weight:800}
+#t{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#1a0513;border:1px solid var(--gold);padding:9px 14px;border-radius:12px;font-size:13px;display:none;z-index:9}
+</style></head><body><div id="v"></div><nav id="nv"></nav><div id="t"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+function toast(s){const t=$('#t');t.textContent=s;t.style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>t.style.display='none',2200)}
+firebase.initializeApp({apiKey:"AIzaSyAAyhvdQB8D9wWEF3ihXe7m3QUNMSxuWaA",authDomain:"islamic-tanzeem.firebaseapp.com",projectId:"islamic-tanzeem",storageBucket:"islamic-tanzeem.firebasestorage.app",messagingSenderId:"294287220463",appId:"1:294287220463:web:a1ba93e81bf07b329c051a"});
+const A=firebase.auth(),DB=firebase.firestore();
+let MOD=false,U=null,ROLE=null,tab='dash',q='',pf='all',un=[];const S={users:[],posts:[],qs:[],reps:[],ann:[],adm:[]};
+const AD=()=>ROLE==='admin',dt=t=>new Date(t||0).toLocaleDateString('bn-BD');
+const stop=()=>{un.forEach(f=>f());un=[];for(const k in S)S[k]=[]};
+function on(k,ref){un.push(ref.onSnapshot(s=>{S[k]=s.docs.map(d=>({id:d.id,...d.data()}));upd()},()=>toast(k+' লোড হয়নি')))}
+function listen(){un.push(DB.doc('settings/app').onSnapshot(s=>{MOD=!!(s.exists&&s.data().moderation);upd()}));['users','posts'].forEach(k=>on(k,DB.collection(k)));on('qs',DB.collection('questions'));on('reps',DB.collection('reports'));on('ann',DB.collection('announcements'));if(AD())on('adm',DB.collection('admins'))}
+A.onAuthStateChanged(async u=>{U=u;stop();ROLE=null;if(u){try{const s=await DB.doc('admins/'+u.uid).get();const r=s.exists&&(s.data().role||'mod');ROLE=['admin','mod'].includes(r)?r:'none'}catch(e){ROLE='none'}if(ROLE!=='none')listen()}render()});
+function upd(){const a=document.activeElement;if(!(a&&/INPUT|TEXTAREA/.test(a.tagName)))render()}
+const run=(p,m)=>p.then(()=>toast(m||'হয়েছে')).catch(()=>toast('অনুমতি নেই বা সমস্যা হয়েছে'));
+const ban=(id,v)=>run(DB.doc('users/'+id).update({banned:v}));
+const mk=(id,r)=>run(r?DB.doc('admins/'+id).set({role:r}):DB.doc('admins/'+id).delete());
+const apv=id=>run(DB.doc('posts/'+id).update({status:'approved'}),'অনুমোদিত');
+const del=(c,id)=>confirm('মুছবেন?')&&run(DB.doc(c+'/'+id).delete(),'মোছা হয়েছে');
+const ans=id=>{const v=prompt('উত্তর লিখুন');v&&v.trim()&&run(DB.doc('questions/'+id).update({a:v.trim()}),'উত্তর যুক্ত হয়েছে')};
+const addAnn=()=>{const t=$('#at').value.trim(),b=$('#ab').value.trim();if(!t)return toast('শিরোনাম লিখুন');run(DB.collection('announcements').add({title:t,text:b,ts:Date.now()}),'ঘোষণা দেওয়া হয়েছে');$('#at').value='';$('#ab').value=''};
+async function login(){try{await A.signInWithEmailAndPassword($('#em').value.trim(),$('#ps').value)}catch(e){toast('ইমেইল বা পাসওয়ার্ড ভুল ('+e.code+')')}}
+const rl=id=>S.adm.find(x=>x.id===id)?.role;
+const tag=(t,c='')=>`<span class="tag ${c}">${t}</span>`;
+const V={
+dash:()=>{const pend=S.posts.filter(p=>p.status==='pending').length,un_=S.qs.filter(x=>!x.a).length;return `<h1>ড্যাশবোর্ড</h1><div class="grid">${[['সদস্য',S.users.length],['পোস্ট',S.posts.length],['অপেক্ষমাণ পোস্ট',pend],['উত্তরহীন প্রশ্ন',un_],['রিপোর্ট',S.reps.length],['ব্যান করা',S.users.filter(u=>u.banned).length]].map(x=>`<div class="st"><b>${bn(x[1])}</b>${x[0]}</div>`).join('')}</div>`},
+mem:()=>{const L=S.users.filter(u=>(u.name||'').toLowerCase().includes(q.toLowerCase()));return `<h1>সদস্য (${bn(S.users.length)})</h1><input class="in" placeholder="নাম খুঁজুন..." value="${esc(q)}" oninput="q=this.value;render()" id="sq">${L.map(u=>{const r=rl(u.id);return `<div class="card"><b>${esc(u.name||'নামহীন')}</b>${r?tag(r==='admin'?'👑 অ্যাডমিন':'🛡 মডারেটর'):''}${u.banned?tag('🚫 ব্যান','b'):''}<div class="mut" style="word-break:break-all">${u.id}</div>${AD()&&u.id!==U.uid?`<button class="btn ${u.banned?'':'r'}" onclick="ban('${u.id}',${!u.banned})">${u.banned?'ব্যান তুলুন':'ব্যান করুন'}</button>${r==='mod'?`<button class="btn s" onclick="mk('${u.id}')">মডারেটর সরান</button>`:r?'':`<button class="btn s" onclick="mk('${u.id}','mod')">মডারেটর বানান</button>`}`:''}</div>`}).join('')||'<div class="card mut">কেউ নেই</div>'}`},
+post:()=>{const L=S.posts.filter(p=>pf==='all'||p.status==='pending').sort((a,b)=>(b.ts||0)-(a.ts||0));return `<h1>পোস্ট</h1><button class="btn ${pf==='all'?'':'s'}" onclick="pf='all';render()">সব</button><button class="btn ${pf==='pending'?'':'s'}" onclick="pf='pending';render()">অপেক্ষমাণ</button>${L.map(p=>`<div class="card"><b>${esc(p.n||'সদস্য')}</b>${p.status==='pending'?tag('অপেক্ষমাণ','p'):''}<span class="mut"> ${dt(p.ts)} • ❤ ${bn(p.likes||0)}</span><p>${esc(p.t)}</p>${p.status==='pending'?`<button class="btn" onclick="apv('${p.id}')">অনুমোদন</button>`:''}<button class="btn r" onclick="del('posts','${p.id}')">মুছুন</button></div>`).join('')||'<div class="card mut">কোনো পোস্ট নেই</div>'}`},
+qa:()=>`<h1>প্রশ্ন</h1>${S.qs.slice().sort((a,b)=>!a.a-!b.a||(b.ts||0)-(a.ts||0)).map(x=>`<div class="card"><b>${esc(x.q)}</b>${x.a?'':tag('উত্তরহীন','p')}<p>${x.a?'উত্তর: '+esc(x.a):'<span class="mut">এখনো উত্তর নেই</span>'}</p><button class="btn" onclick="ans('${x.id}')">${x.a?'উত্তর বদলান':'উত্তর দিন'}</button><button class="btn r" onclick="del('questions','${x.id}')">মুছুন</button></div>`).join('')||'<div class="card mut">কোনো প্রশ্ন নেই</div>'}`,
+more:()=>`<h1>আরও</h1><h3>রিপোর্ট (${bn(S.reps.length)})</h3>${S.reps.map(r=>`<div class="card"><p>${esc(r.text||r.reason||'রিপোর্ট')}</p><div class="mut">${dt(r.ts)}</div>${r.postId?`<button class="btn r" onclick="del('posts','${esc(r.postId)}')">পোস্ট মুছুন</button>`:''}<button class="btn s" onclick="del('reports','${r.id}')">রিপোর্ট বন্ধ</button></div>`).join('')||'<div class="card mut">কোনো রিপোর্ট নেই</div>'}${AD()?`<h3>সেটিংস</h3><div class="card"><p>নতুন পোস্ট অনুমোদনের পর দেখানো: <b>${MOD?'চালু':'বন্ধ'}</b></p><button class="btn" onclick="run(DB.doc('settings/app').set({moderation:${!MOD}},{merge:true}),'বদলানো হয়েছে')">${MOD?'বন্ধ করুন':'চালু করুন'}</button></div><h3>ঘোষণা</h3><div class="card"><input class="in" id="at" placeholder="শিরোনাম"><textarea class="in" id="ab" placeholder="বিস্তারিত"></textarea><button class="btn f" onclick="addAnn()">ঘোষণা দিন</button></div>${S.ann.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).map(a=>`<div class="card"><b>${esc(a.title)}</b><p>${esc(a.text)}</p><button class="btn r" onclick="del('announcements','${a.id}')">মুছুন</button></div>`).join('')}<h3>স্টাফ</h3>${S.adm.map(a=>`<div class="card"><b>${esc(S.users.find(u=>u.id===a.id)?.name||a.id)}</b>${tag(a.role)}${a.id!==U.uid?`<button class="btn r" onclick="mk('${a.id}')">সরান</button>`:''}</div>`).join('')}`:''}<button class="btn s f" onclick="A.signOut()">লগআউট</button>`};
+function render(){const v=$('#v'),nv=$('#nv');
+if(!U){nv.style.display='none';v.innerHTML=`<div style="text-align:center;margin-top:30px"><img src="icon-mod-192.png" alt="" width="120" height="120"></div><h1 style="text-align:center">ET Moderator</h1><div class="card"><input class="in" id="em" type="email" placeholder="ইমেইল"><input class="in" id="ps" type="password" placeholder="পাসওয়ার্ড"><button class="btn f" onclick="login()">লগইন</button></div>`;return}
+if(ROLE===null){nv.style.display='none';v.innerHTML='<p style="text-align:center;margin-top:80px">লোড হচ্ছে...</p>';return}
+if(ROLE==='none'){nv.style.display='none';v.innerHTML=`<h1 style="margin-top:50px">অনুমতি নেই</h1><div class="card"><p>এই অ্যাকাউন্ট অ্যাডমিন বা মডারেটর নয়।</p><p class="mut" style="word-break:break-all">UID: ${U.uid}</p><button class="btn s f" onclick="A.signOut()">লগআউট</button></div>`;return}
+nv.style.display='grid';nv.innerHTML=[['dash','📊','ড্যাশবোর্ড'],['mem','👥','সদস্য'],['post','📝','পোস্ট'],['qa','❔','প্রশ্ন'],['more','⚙️','আরও']].map(x=>`<button class="${x[0]===tab?'on':''}" onclick="tab='${x[0]}';render()"><i>${x[1]}</i>${x[2]}</button>`).join('');
+v.innerHTML=V[tab]()}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();
+</script></body></html>

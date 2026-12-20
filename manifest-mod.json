@@ -1,0 +1,33 @@
+{
+ "id": "./ET_Moderator.html",
+ "name": "ET Moderator",
+ "short_name": "ET Mod",
+ "description": "ISLAMIC TANZEEM moderator panel",
+ "start_url": "./ET_Moderator.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#1c0615",
+ "theme_color": "#1c0615",
+ "lang": "bn",
+ "icons": [
+  {
+   "src": "icon-mod-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-mod-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-mod-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
