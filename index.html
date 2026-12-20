@@ -547,7 +547,7 @@ return `<div class="shead"><button class="ib" onclick="back()">←</button></div
 ${sec('🎨 লেখার আকার',['ছোট','মাঝারি','বড়'].map((t,i)=>pill(fs===i,t,`P('fs',${i});document.documentElement.dataset.fs=${i};render()`)).join(''))}
 ${sec('🔤 ভাষা / Language',pill(!en,'বাংলা',"setLang('bn')")+pill(en,'English',"setLang('en')"))}
 ${sec('🎨 থিমের রং',[['green','🟢 সবুজ'],['blue','🔵 নীল'],['red','🔴 লাল'],['pink','🌸 পিংক']].map(t=>pill(th===t[0],t[1],`thSet('th','${t[0]}')`)).join('')+`<button style="flex-basis:100%" class="${G('glass',false)?'on':''}" onclick="thSet('glass',!G('glass',false))">🪟 কাচের (glass) স্টাইল</button>`)}
-${msSec()}${bgSec()}<p style="text-align:center;color:var(--gold)">অ্যাপ সংস্করণ: ৩৬</p></div>`};
+${msSec()}${bgSec()}<p style="text-align:center;color:var(--gold)">অ্যাপ সংস্করণ: ৩৭</p></div>`};
 const na=nAlert;nAlert=(...a)=>{if(G('nt',1))na(...a)}})();
 </script>
 <script>
@@ -666,14 +666,14 @@ const sv=()=>G('sv',[]),isSv=id=>sv().includes(id);const ago=t=>{const m=Math.fl
 window.svTog=id=>{const l=sv();P('sv',l.includes(id)?l.filter(x=>x!==id):[...l,id]);render()};
 window.pmenu=id=>{const p=cloud.posts.find(x=>x.id===id);if(!p)return;sheet((p.uid===U.uid?`<button class="btn full" onclick="cdel('${id}')">🗑️ পোস্ট মুছুন</button>`:`<button class="btn full" onclick="rep('${id}')">🚩 রিপোর্ট করুন</button>`)+`<button class="btn s full" style="margin-top:8px" onclick="sh2('${id}')">↗ শেয়ার</button>`)};
 const card=p=>{const lk=(p.likedBy||[]).includes(U.uid);return `<div class="e3c"><div class="e3h"><div class="av" onclick="uOpen('${p.uid}')">${esc([...(p.n||'?')][0])}</div><div style="flex:1;min-width:0"><b onclick="uOpen('${p.uid}')">${esc(p.n||'সদস্য')}</b><small>${ago(p.ts)} • 🌐 Public</small></div><button class="e3m" onclick="pmenu('${p.id}')">•••</button></div>${pimgTag(p.img)}${p.t?`<p class="e3t">${esc(p.t)}</p>`:''}<div class="e3f"><button class="${lk?'lk':''}" onclick="clk('${p.id}')">${lk?'❤️':'🤍'} ${bn(p.likes||0)}</button><button onclick="copen('${p.id}')">💬</button><button onclick="sh2('${p.id}')">↗</button><button class="sv" onclick="svTog('${p.id}')">${isSv(p.id)?'🔖':'📑'}</button></div>${rxRow(p)}${cOpen===p.id?cBox(p.id):''}</div>`};
-const tb=(a)=>`<div class="e3tabs">${[['home','🏠','Home',"go('home')"],['community','👥','Community',"go('groups')"],['groups','👥','Groups',"go('groups')"],['more','▦','More',"go('explore')"]].map(t=>`<button class="${t[0]===a?'on':''}" onclick="${t[3]}"><i>${t[1]}</i>${t[2]}</button>`).join('')}</div>`;
+const tb=(a)=>`<div class="e3tabs">${[['home','🏠','Home',"go('home')"],['community','👥','Community',"go('practice')"],['groups','👥','Groups',"go('groups')"],['more','▦','More',"go('explore')"]].map(t=>`<button class="${t[0]===a?'on':''}" onclick="${t[3]}"><i>${t[1]}</i>${t[2]}</button>`).join('')}</div>`;
 S.home=()=>{const L=cloud.posts.slice().sort((a,b)=>(b.ts||0)-(a.ts||0));
 return `<div class="e3pg"><div class="e3hd"><img src="${LG}" alt="ET"><div><b>ISLAMIC TANZEEM (ET)</b><small>— Deen · Duniya · Ummah</small></div><button onclick="go('search')">🔍</button><button onclick="go('messages')">✉️</button><button onclick="go('notifications')">🔔</button></div>${tb('home')}
 <div class="e3cm"><div class="av">${esc([...me()][0]||'?')}</div><div class="e3in" onclick="go('create')">What's on your mind...?</div><button class="e3b" onclick="go('create')">🖼️</button><button class="e3b p" onclick="go('create')">✏️</button></div>
 <div class="pad" style="padding-top:4px">${U?L.map(card).join('')||'<div class="e3c"><p class="e3t">এখনো কোনো পোস্ট নেই। প্রথম পোস্টটি আপনি করুন!</p></div>':'<div class="e3c"><p class="e3t">পোস্ট দেখতে লগইন করুন।</p></div>'}</div><button class="e3fab" onclick="go('create')">✒️<sup>+</sup></button></div>`};
 const r3=render;render=function(){r3();if(!document.getElementById('nv'))return;
-const on=cur==='home'?'home':cur==='explore'?'explore':cur==='profile'?'profile':(cur==='messages'||cur==='cchat')?'messages':(cur==='groups'||cur==='community')?'community':'';
-$('#nv').classList.add('e3nv');$('#nv').innerHTML=[['home','🏠','Home'],['groups','👥','Community'],['messages','💬','Messages'],['explore','🧭','Explore'],['profile','👤','Profile']].map(x=>`<button class="${(x[0]==='groups'?'community':x[0])===on?'on':''}" onclick="go('${x[0]}')"><span>${x[1]}</span>${x[2]}</button>`).join('')};
+const on=cur==='home'?'home':cur==='explore'?'explore':cur==='profile'?'profile':(cur==='messages'||cur==='cchat')?'messages':(cur==='practice'||cur==='community')?'community':'';
+$('#nv').classList.add('e3nv');$('#nv').innerHTML=[['home','🏠','Home'],['practice','👥','Community'],['messages','💬','Messages'],['explore','🧭','Explore'],['profile','👤','Profile']].map(x=>`<button class="${(x[0]==='practice'?'community':x[0])===on?'on':''}" onclick="go('${x[0]}')"><span>${x[1]}</span>${x[2]}</button>`).join('')};
 })();
 </script>
 <script>
